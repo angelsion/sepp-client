@@ -11,6 +11,16 @@ export default defineConfig({
         '@renderer': resolve('src/renderer/src')
       }
     },
-    plugins: [vue()]
+    plugins: [vue()],
+    server: {
+      proxy: {
+        // dev 模式渲染进程直连，经 vite 转发到后端（与 main/config.ts 的 API_HOST 保持一致）
+        '/sepp': {
+          target: 'https://erpm-nx-dev.dev.jztweb.com',
+          changeOrigin: true,
+          secure: false
+        }
+      }
+    }
   }
 })
