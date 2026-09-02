@@ -108,12 +108,12 @@ onMounted(() => {
 .user-name {
   font-size: 20px;
   font-weight: 600;
-  color: #303133;
+  color: var(--sepp-text-primary);
 }
 
 .user-account {
   margin-top: 4px;
-  color: #909399;
+  color: var(--sepp-text-secondary);
 }
 
 .user-descriptions {

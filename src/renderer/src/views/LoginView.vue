@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { useUserStore } from '../stores/user'
 import { sha256Hex } from '../utils/crypto'
+import ThemeToggle from '../components/ThemeToggle.vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -52,6 +53,9 @@ const toLogin = async (): Promise<void> => {
 
     <!-- 右侧表单区 -->
     <div class="login-form-panel">
+      <div class="theme-toggle-pos">
+        <ThemeToggle />
+      </div>
       <div class="form-container">
         <div class="form-title">欢迎登录</div>
         <div class="form-subtitle">请使用企业账号登录系统</div>
@@ -137,7 +141,14 @@ const toLogin = async (): Promise<void> => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #fff;
+  position: relative;
+  background: var(--sepp-bg-panel);
+}
+
+.theme-toggle-pos {
+  position: absolute;
+  top: 16px;
+  right: 20px;
 }
 
 .form-container {
@@ -147,13 +158,13 @@ const toLogin = async (): Promise<void> => {
 .form-title {
   font-size: 24px;
   font-weight: 600;
-  color: #303133;
+  color: var(--sepp-text-primary);
   margin-bottom: 8px;
 }
 
 .form-subtitle {
   font-size: 14px;
-  color: #909399;
+  color: var(--sepp-text-secondary);
   margin-bottom: 32px;
 }
 

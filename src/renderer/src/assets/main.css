@@ -1,5 +1,36 @@
 @import './base.css';
 
+/* 页面自定义主题色：组件色由 element-plus 变量控制，页面背景/文字等用 --sepp-* 统一接管 */
+:root {
+  --sepp-bg-page: #f5f7fa;
+  --sepp-bg-header: #ffffff;
+  --sepp-bg-panel: #ffffff;
+  --sepp-border-color: #e4e7ed;
+  --sepp-text-primary: #303133;
+  --sepp-text-secondary: #909399;
+  --sepp-hover-bg: rgba(0, 0, 0, 0.06);
+  /* 侧边菜单栏 */
+  --sepp-bg-aside: #ffffff;
+  --sepp-text-aside: #303133;
+  --sepp-aside-hover-bg: rgba(0, 0, 0, 0.06);
+  --sepp-aside-active-bg: rgba(64, 158, 255, 0.12);
+}
+
+html.dark {
+  --sepp-bg-page: #141414;
+  --sepp-bg-header: #1d1e1f;
+  --sepp-bg-panel: #1d1e1f;
+  --sepp-border-color: #4c4d4f;
+  --sepp-text-primary: #e5eaf3;
+  --sepp-text-secondary: #a3a6ad;
+  --sepp-hover-bg: rgba(255, 255, 255, 0.12);
+  /* 侧边菜单栏 */
+  --sepp-bg-aside: #1d1e1f;
+  --sepp-text-aside: #e5eaf3;
+  --sepp-aside-hover-bg: rgba(255, 255, 255, 0.08);
+  --sepp-aside-active-bg: rgba(64, 158, 255, 0.25);
+}
+
 html,
 body,
 #app {
@@ -9,6 +40,9 @@ body,
 body {
   overflow: hidden;
   user-select: none;
+  background: var(--sepp-bg-page);
+  color: var(--sepp-text-primary);
+  transition: background-color 0.2s;
 }
 
 /* 表格内容允许选中复制（全局禁选中仅针对界面元素） */

@@ -472,7 +472,7 @@ onMounted(() => {
 
 .date-separator {
   flex-shrink: 0;
-  color: #909399;
+  color: var(--sepp-text-secondary);
 }
 
 .table-pagination {
@@ -488,7 +488,7 @@ onMounted(() => {
   flex-direction: column;
 }
 .options {
-    text-align: end;
+  text-align: end;
 }
 .options .el-button {
   margin: 0;

@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { ArrowDown } from '@element-plus/icons-vue'
 import { useUserStore } from '../../stores/user'
+import ThemeToggle from '../../components/ThemeToggle.vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -44,17 +45,20 @@ const onLogout = async (): Promise<void> => {
     <el-container>
       <el-header class="layout-header">
         <span class="layout-header-title">研发管理平台</span>
-        <el-dropdown @command="onLogout">
-          <span class="layout-user">
-            {{ userName }}
-            <el-icon><arrow-down /></el-icon>
-          </span>
-          <template #dropdown>
-            <el-dropdown-menu>
-              <el-dropdown-item command="logout">退出登录</el-dropdown-item>
-            </el-dropdown-menu>
-          </template>
-        </el-dropdown>
+        <div class="layout-header-right">
+          <ThemeToggle />
+          <el-dropdown @command="onLogout">
+            <span class="layout-user">
+              {{ userName }}
+              <el-icon><arrow-down /></el-icon>
+            </span>
+            <template #dropdown>
+              <el-dropdown-menu>
+                <el-dropdown-item command="logout">退出登录</el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
+        </div>
       </el-header>
       <el-main class="layout-main">
         <router-view />
@@ -69,14 +73,15 @@ const onLogout = async (): Promise<void> => {
 }
 
 .layout-aside {
-  background: #001529;
+  background: var(--sepp-bg-aside);
+  border-right: 1px solid var(--sepp-border-color);
 }
 
 .layout-logo {
   height: 56px;
   line-height: 56px;
   text-align: center;
-  color: #fff;
+  color: var(--sepp-text-aside);
   font-size: 20px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -85,39 +90,46 @@ const onLogout = async (): Promise<void> => {
 .layout-menu {
   border-right: none;
   background: transparent;
-  --el-menu-text-color: rgba(255, 255, 255, 0.65);
-  --el-menu-hover-bg-color: rgba(255, 255, 255, 0.08);
+  --el-menu-text-color: var(--sepp-text-aside);
+  --el-menu-hover-text-color: var(--sepp-text-aside);
+  --el-menu-hover-bg-color: var(--sepp-aside-hover-bg);
   --el-menu-active-color: #409eff;
 }
 
 .layout-menu :deep(.el-menu-item.is-active) {
-  background: rgba(64, 158, 255, 0.2);
+  background: var(--sepp-aside-active-bg);
 }
 
 .layout-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #e4e7ed;
-  background: #fff;
+  border-bottom: 1px solid var(--sepp-border-color);
+  background: var(--sepp-bg-header);
+}
+
+.layout-header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 
 .layout-header-title {
   font-size: 16px;
   font-weight: 600;
-  color: #303133;
+  color: var(--sepp-text-primary);
 }
 
 .layout-user {
   display: inline-flex;
   align-items: center;
   cursor: pointer;
-  color: #303133;
+  color: var(--sepp-text-primary);
   outline: none;
 }
 
 .layout-main {
-  background: #f5f7fa;
+  background: var(--sepp-bg-page);
   overflow: hidden;
 }
 </style>
