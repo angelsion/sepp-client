@@ -1,5 +1,5 @@
 // 业务接口集中封装：统一拼接 userId/productId 公共参数，接口路径与 sepp-mini 一致
-import { post } from '../utils/api'
+import { post, get } from '../utils/api'
 import { formatData } from '../utils/format'
 import { useUserStore } from '../stores/user'
 
@@ -66,3 +66,5 @@ export const defectStatusUpdate = (
   data: Record<string, unknown>
 ): Promise<{ code: number; msg?: string; message?: string }> =>
   post(`/sepp/defect/status_update?${formatData(commonParams())}`, data)
+
+export const getToken = (): Promise<unknown> => get<unknown>('')

@@ -5,6 +5,7 @@ import { ElMessage } from 'element-plus'
 import { useUserStore } from '../stores/user'
 import { sha256Hex } from '../utils/crypto'
 import ThemeToggle from '../components/ThemeToggle.vue'
+// import { getToken } from '../api'
 
 const router = useRouter()
 const route = useRoute()
@@ -15,6 +16,8 @@ const password = ref('')
 const isLoading = ref(false)
 
 const toLogin = async (): Promise<void> => {
+  // initToken()
+  // return
   // 输入验证（与小程序逻辑一致）
   if (!username.value.trim().toUpperCase()) {
     ElMessage.warning('请输入账号')
@@ -38,6 +41,9 @@ const toLogin = async (): Promise<void> => {
     isLoading.value = false
   }
 }
+// const initToken = (): void => {
+//   getToken()
+// }
 </script>
 
 <template>

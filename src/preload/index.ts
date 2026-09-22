@@ -20,9 +20,8 @@ const api = {
   // 通用请求代理（主进程校验登录态后转发后端）
   request: (payload: RequestPayload): Promise<RequestResult> =>
     ipcRenderer.invoke('http:request', payload),
-  // 登录：密码需已 sha256，成功后主进程持久化登录态
-  login: (account: string, password: string): Promise<RequestResult> =>
-    ipcRenderer.invoke('auth:login', account, password),
+  // 保存登录态：登录成功后由渲染进程同步，主进程负责持久化
+  setAuthState: (user: unknown): Promise<void> => ipcRenderer.invoke('auth:setUser', user),
   // 退出登录：清除主进程持久化的登录态
   logout: (): Promise<void> => ipcRenderer.invoke('auth:logout'),
   // 获取当前登录态（应用启动恢复用）

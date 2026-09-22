@@ -20,8 +20,8 @@ interface ProxyResult<T = unknown> {
   message?: string
 }
 
-// 登录接口（本地登录态校验需放行）
-const AUTH_URL = '/sepp/user/normal_auth'
+// 登录接口（本地登录态校验需放行；拦截逻辑调试期间暂时注释）
+// const AUTH_URL = '/sepp/user/normal_auth'
 
 const isDev = import.meta.env.DEV
 
@@ -93,11 +93,12 @@ async function directRequest<T = unknown>(
 const request = async <T = unknown>(url: string, options: RequestOptions): Promise<T> => {
   // 未登录拦截（与主进程 http:request 一致，登录接口放行）
   const userStore = useUserStore()
-  if (!userStore.userInfo?.userId && url !== AUTH_URL) {
-    userStore.userInfo = null
-    router.push('/login')
-    throw new Error('未登录')
-  }
+  // if (!userStore.userInfo?.userId && url !== AUTH_URL) {
+  //   userStore.userInfo = null
+  //   router.push('/login')
+  //   throw new Error('未登录')
+  // }
+  console.log('urlurl:', url)
 
   const res = isDev
     ? await directRequest<T>(url, options)

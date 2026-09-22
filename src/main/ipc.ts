@@ -7,26 +7,10 @@ import { clearStoredUser, getStoredUser, setStoredUser, UserInfo } from './store
 const AUTH_URL = '/sepp/user/normal_auth'
 
 export function registerIpc(): void {
-  // 登录：密码已在渲染层做 sha256，主进程仅转发并持久化登录态
-  ipcMain.handle(
-    'auth:login',
-    async (_event, account: string, password: string): Promise<RequestResult> => {
-      const res = await proxyRequest<{ result?: number; user?: UserInfo; message?: string }>({
-        url: AUTH_URL,
-        method: 'POST',
-        data: { account, password, userId: -1, productId: -1 },
-        header: { 'content-type': 'application/x-www-form-urlencoded' }
-      })
-      if (!res.ok) return res
-      const result = res.body?.result
-      if (result === 1 && res.body?.user) {
-        setStoredUser(res.body.user)
-        return { ok: true, body: res.body.user }
-      }
-      if (result === -1) return { ok: false, code: -1, message: '认证服务出现异常！' }
-      return { ok: false, code: -1, message: '用户名密码错误' }
-    }
-  )
+  // 保存登录态：登录请求由渲染进程发起（统一请求封装），成功后同步到主进程持久化
+  ipcMain.handle('auth:setUser', (_event, user: UserInfo) => {
+    setStoredUser(user)
+  })
 
   // 退出登录：清除本地登录态
   ipcMain.handle('auth:logout', () => {

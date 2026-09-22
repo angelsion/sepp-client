@@ -19,7 +19,7 @@ declare global {
     electron: ElectronAPI
     api: {
       request: (payload: RequestPayload) => Promise<RequestResult>
-      login: (account: string, password: string) => Promise<RequestResult>
+      setAuthState: (user: unknown) => Promise<void>
       logout: () => Promise<void>
       getAuthState: () => Promise<unknown>
     }

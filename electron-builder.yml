@@ -1,5 +1,5 @@
 appId: com.electron.app
-productName: electron-app-nx
+productName: '能效平台小助手'
 directories:
   buildResources: build
 files:

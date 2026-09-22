@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { queryCms, queryPersonnel, queryReq, rowUpdateReq, updateTask } from '../api'
+import { queryCms, queryPersonnel, queryReq, rowUpdateReq, updateTask, getToken } from '../api'
 import { useUserStore } from '../stores/user'
 import AddTaskDialog from '../components/AddTaskDialog.vue'
 
@@ -258,8 +258,13 @@ const onDateChange = (row: NeedRow, field: string, value: string | null): void =
   saveDateChange(row, field, v)
 }
 
+const initToken = (): void => {
+  getToken()
+}
+
 onMounted(() => {
   searchData()
+  initToken()
 })
 </script>
 
