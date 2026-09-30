@@ -32,6 +32,12 @@ const toLogin = async (): Promise<void> => {
   try {
     const pwd = await sha256Hex(password.value)
     await userStore.login(username.value, pwd)
+    // 保存账号密码，供后续功能使用（保存失败不阻断登录）
+    try {
+      await window.api.setAccount({ account: username.value, password: pwd })
+    } catch {
+      // 凭证保存失败不影响登录
+    }
     ElMessage.success('登录成功')
     const redirect = (route.query.redirect as string) || '/home'
     router.push(redirect)

@@ -15,6 +15,12 @@ export interface RequestResult<T = unknown> {
   message?: string
 }
 
+// 登录凭证（账号 + 密码）
+export interface AccountInfo {
+  account: string
+  password: string
+}
+
 // Custom APIs for renderer
 const api = {
   // 通用请求代理（主进程校验登录态后转发后端）
@@ -22,6 +28,10 @@ const api = {
     ipcRenderer.invoke('http:request', payload),
   // 保存登录态：登录成功后由渲染进程同步，主进程负责持久化
   setAuthState: (user: unknown): Promise<void> => ipcRenderer.invoke('auth:setUser', user),
+  // 保存登录凭证（账号 + 密码），供后续功能使用
+  setAccount: (info: AccountInfo): Promise<void> => ipcRenderer.invoke('auth:setAccount', info),
+  // 读取已保存的登录凭证
+  getAccount: (): Promise<AccountInfo | undefined> => ipcRenderer.invoke('auth:getAccount'),
   // 退出登录：清除主进程持久化的登录态
   logout: (): Promise<void> => ipcRenderer.invoke('auth:logout'),
   // 获取当前登录态（应用启动恢复用）

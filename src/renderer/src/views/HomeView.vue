@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { queryCms, queryPersonnel, queryReq, rowUpdateReq, updateTask, getToken } from '../api'
+import { queryCms, queryPersonnel, queryReq, rowUpdateReq, updateTask } from '../api'
 import { useUserStore } from '../stores/user'
 import AddTaskDialog from '../components/AddTaskDialog.vue'
 
@@ -258,8 +258,10 @@ const onDateChange = (row: NeedRow, field: string, value: string | null): void =
   saveDateChange(row, field, v)
 }
 
-const initToken = (): void => {
-  getToken()
+// 初始化登录凭证（因为cookie7天会失效）
+const initToken = async (): Promise<void> => {
+  const info = await window.api.getAccount() // { account, password } | undefined
+  if (info) await userStore.login(info.account, info.password)
 }
 
 onMounted(() => {

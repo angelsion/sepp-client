@@ -69,3 +69,13 @@ export const getStoredUser = (): UserInfo | undefined => getConfig<UserInfo>('us
 export const setStoredUser = (user: UserInfo): void => setConfig('userInfo', user)
 
 export const clearStoredUser = (): void => removeConfig('userInfo')
+
+// 登录凭证（账号密码）：登录成功后保存，供后续功能使用；退出登录不清除
+export interface AccountInfo {
+  account: string
+  password: string
+}
+
+export const getStoredAccount = (): AccountInfo | undefined => getConfig<AccountInfo>('accountInfo')
+
+export const setStoredAccount = (info: AccountInfo): void => setConfig('accountInfo', info)

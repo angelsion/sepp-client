@@ -1,6 +1,14 @@
 import { ipcMain } from 'electron'
 import { proxyRequest, RequestPayload, RequestResult } from './http'
-import { clearStoredUser, getStoredUser, setStoredUser, UserInfo } from './store'
+import {
+  AccountInfo,
+  clearStoredUser,
+  getStoredAccount,
+  getStoredUser,
+  setStoredAccount,
+  setStoredUser,
+  UserInfo
+} from './store'
 
 // 渲染进程可调用的 IPC 通道注册
 
@@ -11,6 +19,14 @@ export function registerIpc(): void {
   ipcMain.handle('auth:setUser', (_event, user: UserInfo) => {
     setStoredUser(user)
   })
+
+  // 保存登录凭证（账号 + 密码）：登录成功后由渲染进程同步，供后续功能使用
+  ipcMain.handle('auth:setAccount', (_event, info: AccountInfo) => {
+    setStoredAccount(info)
+  })
+
+  // 读取已保存的登录凭证
+  ipcMain.handle('auth:getAccount', (): AccountInfo | undefined => getStoredAccount())
 
   // 退出登录：清除本地登录态
   ipcMain.handle('auth:logout', () => {
