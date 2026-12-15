@@ -21,7 +21,7 @@ interface NeedRow {
   sitDate?: string
   uatStartDate?: string
   uatDate?: string
-  expectDate?: string
+  expectDate?: string | null
   actuallyExpectDate?: string
   onlineDate?: unknown
   relId?: unknown
@@ -196,10 +196,10 @@ const onResponserClear = (): void => {
 const saveDateChange = async (row: NeedRow, field: string, value: string): Promise<void> => {
   const params: Record<string, unknown> = {
     id: row.id,
-    expectDate: row.expectDate,
+    expectDate: row.expectDate || null,
     devResponser: row.devResponser,
     testResponser: row.testResponser,
-    actuallyExpectDate: row.actuallyExpectDate,
+    actuallyExpectDate: row.actuallyExpectDate || null,
     sitStartDate: row.sitStartDate,
     sitDate: row.sitDate,
     uatStartDate: row.uatStartDate,
@@ -334,7 +334,7 @@ onMounted(() => {
         :empty-text="'暂无需求数据'"
         max-height="100%"
       >
-        <el-table-column prop="id" label="需求ID" width="90" />
+        <el-table-column prop="sourceId" label="需求ID" width="90" />
         <el-table-column prop="summary" label="摘要" min-width="220" show-overflow-tooltip />
         <el-table-column label="状态" width="90">
           <template #default="{ row }">{{ row.statusName }}</template>
