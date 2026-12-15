@@ -174,11 +174,15 @@ const submitTask = async (): Promise<void> => {
 
   isSubmitting.value = true
   try {
-    // 循环调用（接口不支持批量）
-    const promises = selectedIds.value.map((userId) =>
-      createCms({ ...fromData.value, responser: userId })
-    )
-    const results = await Promise.all(promises)
+    // 循环调用（接口不支持批量），接口限频，每次间隔 1 秒
+    const results: number[] = []
+    for (let i = 0; i < selectedIds.value.length; i++) {
+      const res = await createCms({ ...fromData.value, responser: selectedIds.value[i] })
+      results.push(res)
+      if (i < selectedIds.value.length - 1) {
+        await new Promise((resolve) => setTimeout(resolve, 500))
+      }
+    }
     const allSuccess = results.every((res) => res > 0)
     if (allSuccess) {
       ElMessage.success(`成功创建 ${results.length} 个任务`)
